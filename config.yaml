@@ -1,0 +1,64 @@
+categories:
+  - id: 0
+    name: Motherboard
+    url: "https://www.arukereso.hu/alaplap-c3128/"
+  - id: 1
+    name: Internal Hard Drive
+    url: "https://www.arukereso.hu/merevlemez-c3103/"
+  - id: 2
+    name: Internal SSD
+    url: "https://belso-ssd-meghajto.arukereso.hu/"
+  - id: 3
+    name: Keycap
+    url: "https://billentyuzet-sapka-keycap.arukereso.hu/"
+  - id: 4
+    name: Expansion Card
+    url: "https://bovitokartya.arukereso.hu/"
+  - id: 5
+    name: Other Computer/Notebook Parts
+    url: "https://egyeb-szamitogep-notebook-alkatresz.arukereso.hu/"
+  - id: 6
+    name: Front Panel
+    url: "https://elolapi-panel.arukereso.hu/"
+  - id: 7
+    name: Sound Card
+    url: "https://www.arukereso.hu/hangkartya-c3140/"
+  - id: 8
+    name: External Hard Drive
+    url: "https://kulso-merevlemez.arukereso.hu/"
+  - id: 9
+    name: External SSD
+    url: "https://kulso-ssd-meghajto.arukereso.hu/"
+  - id: 10
+    name: Mechanical Switch
+    url: "https://mechanikus-switch.arukereso.hu/"
+  - id: 11
+    name: Memory Module
+    url: "https://www.arukereso.hu/memoria-modul-c3577/"
+  - id: 12
+    name: Optical Drive
+    url: "https://www.arukereso.hu/optikai-meghajto-c3092/"
+  - id: 13
+    name: Processor
+    url: "https://www.arukereso.hu/processzor-c3139/"
+  - id: 14
+    name: RAID Controller
+    url: "https://raid-vezerlo.arukereso.hu/"
+  - id: 15
+    name: Streamer
+    url: "https://streamer.arukereso.hu/"
+  - id: 16
+    name: Computer Case
+    url: "https://www.arukereso.hu/szamitogep-haz-c3085/"
+  - id: 17
+    name: CPU Cooler
+    url: "https://www.arukereso.hu/szamitogep-huto-c3094/"
+  - id: 18
+    name: CPU Fan
+    url: "https://szamitogep-huto-ventilator.arukereso.hu/"
+  - id: 19
+    name: Power Supply
+    url: "https://www.arukereso.hu/tapegyseg-c3158/"
+  - id: 20
+    name: Graphics Card
+    url: "https://www.arukereso.hu/videokartya-c3142/"
