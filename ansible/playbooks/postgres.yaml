@@ -1,0 +1,7 @@
+- name: Setup Postgres DB
+  hosts: postgres
+  become: true
+  roles:
+    - docker
+    - postgres
+

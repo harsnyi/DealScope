@@ -5,12 +5,6 @@ resource "aws_instance" "postgres" {
     vpc_security_group_ids = [var.sg_id]
     subnet_id              = var.subnet_id
 
-    user_data = templatefile("${path.module}/user_data.sh", {
-        postgres_user     = var.postgres_user
-        postgres_password = var.postgres_password
-        postgres_db       = var.postgres_db
-    })
-
     tags = {
         Name = "ds-db"
     }
@@ -23,6 +17,10 @@ resource "aws_ebs_volume" "postgres_data" {
 
     tags = {
         Name = "postgres-data"
+    }
+
+    lifecycle {
+        prevent_destroy = true
     }
 }
 

@@ -1,0 +1,6 @@
+- name: Setup Airflow
+  hosts: airflow
+  become: true
+  roles:
+    - docker
+    - airflow

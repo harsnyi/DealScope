@@ -3,7 +3,7 @@ provider "aws" {
 }
 
 module "airflow_sg" {
-    source = "./modules/airflow_security_group"
+    source = "./modules/sg_airflow"
     vpc_id = var.vpc_id
 }
 
@@ -16,7 +16,7 @@ module "airflow_ec2" {
 }
 
 module "postgres_sg" {
-    source        = "./modules/db_sg"
+    source        = "./modules/sg_db"
     vpc_id        = var.vpc_id
     airflow_sg_id = module.airflow_sg.sg_id
 }
@@ -28,8 +28,4 @@ module "postgres_ec2" {
     key_name          = var.key_name
     subnet_id         = var.private_subnet_id
     sg_id             = module.postgres_sg.sg_id
-
-    postgres_user     = "airflow"
-    postgres_password = var.postgres_password
-    postgres_db       = "airflow"
 }
