@@ -4,7 +4,6 @@ S3_BUCKET           ?= deal-scope-data
 AIRFLOW_AMI         ?= ami-0fa91bc90632c73c9
 POSTGRES_AMI        ?= ami-0fa91bc90632c73c9
 KEY_NAME            ?= airflow-key
-POSTGRES_PASSWORD   ?= airflow
 
 .PHONY: help init plan apply destroy
 
@@ -25,8 +24,7 @@ plan:
 		-var="s3_bucket=$(S3_BUCKET)" \
 		-var="key_name=$(KEY_NAME)" \
 		-var="airflow_ami=$(AIRFLOW_AMI)" \
-		-var="postgres_ami=$(POSTGRES_AMI)" \
-		-var="postgres_password=$(POSTGRES_PASSWORD)"
+		-var="postgres_ami=$(POSTGRES_AMI)"
 
 apply:
 	terraform apply -auto-approve \
@@ -35,8 +33,7 @@ apply:
 		-var="s3_bucket=$(S3_BUCKET)" \
 		-var="key_name=$(KEY_NAME)" \
 		-var="airflow_ami=$(AIRFLOW_AMI)" \
-		-var="postgres_ami=$(POSTGRES_AMI)" \
-		-var="postgres_password=$(POSTGRES_PASSWORD)"
+		-var="postgres_ami=$(POSTGRES_AMI)"
 
 destroy:
 	terraform destroy -auto-approve \
@@ -46,4 +43,14 @@ destroy:
 		-var="key_name=$(KEY_NAME)" \
 		-var="airflow_ami=$(AIRFLOW_AMI)" \
 		-var="postgres_ami=$(POSTGRES_AMI)" \
-		-var="postgres_password=$(POSTGRES_PASSWORD)"
+
+start:
+	aws ec2 start-instances \
+		--instance-ids $(shell terraform output -raw airflow_instance_id) \
+					   $(shell terraform output -raw postgres_instance_id)
+
+stop:
+	aws ec2 stop-instances \
+		--instance-ids $(shell terraform output -raw airflow_instance_id) \
+					   $(shell terraform output -raw postgres_instance_id)
+

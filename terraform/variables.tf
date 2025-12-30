@@ -23,12 +23,6 @@ variable "key_name" {
     type        = string
 }
 
-variable "postgres_password" {
-    description = "Postgres password for Airflow metadata DB"
-    type        = string
-    sensitive   = true
-}
-
 variable "s3_bucket" {
     description = "S3 bucket for Airflow artifacts (DAGs, configs)"
     type        = string

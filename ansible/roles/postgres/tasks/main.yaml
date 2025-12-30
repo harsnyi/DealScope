@@ -1,0 +1,42 @@
+- name: Ensure postgres host data dir exists
+  file:
+    path: /data/postgres
+    state: directory
+    owner: 999
+    group: 999
+    mode: '0700'
+
+- name: Format the EBS volume if no filesystem exists
+  filesystem:
+    fstype: ext4
+    dev: /dev/nvme1n1
+  when: ansible_devices['nvme1n1'] is defined and ansible_devices['nvme1n1']['partitions'] | length == 0
+
+- name: Mount EBS volume
+  mount:
+    path: /data/postgres
+    src: /dev/nvme1n1   # or dynamically detect
+    fstype: ext4
+    opts: defaults
+    state: mounted
+
+- name: Pull Postgres Docker image
+  docker_image:
+    name: postgres
+    tag: "13"
+    source: pull
+
+- name: Run Postgres container
+  docker_container:
+    name: postgres
+    image: postgres:13
+    state: started
+    restart_policy: unless-stopped
+    env:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: MyStrongPassword123
+      POSTGRES_DB: airflow
+    published_ports:
+      - "5432:5432"
+    volumes:
+      - /data/postgres:/var/lib/postgresql
