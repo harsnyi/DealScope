@@ -1,9 +1,10 @@
-VPC_ID ?= vpc-02a0455f320001168
-S3_BUCKET ?= deal-scope-data
-WORKER_AMI ?= ami-0fa91bc90632c73c9
-WORKER_TYPE ?= t3.medium
-AIRFLOW_AMI ?= ami-0fa91bc90632c73c9
-KEY_NAME ?= airflow-key
+VPC_ID              ?= vpc-02a0455f320001168
+PRIVATE_SUBNET_ID   ?= subnet-0464ca03f4f977cdb
+S3_BUCKET           ?= deal-scope-data
+AIRFLOW_AMI         ?= ami-0fa91bc90632c73c9
+POSTGRES_AMI        ?= ami-0fa91bc90632c73c9
+KEY_NAME            ?= airflow-key
+POSTGRES_PASSWORD   ?= airflow
 
 .PHONY: help init plan apply destroy
 
@@ -20,26 +21,29 @@ init:
 plan:
 	terraform plan \
 		-var="vpc_id=$(VPC_ID)" \
+		-var="private_subnet_id=$(PRIVATE_SUBNET_ID)" \
 		-var="s3_bucket=$(S3_BUCKET)" \
-		-var="worker_ami=$(WORKER_AMI)" \
-		-var="worker_type=$(WORKER_TYPE)" \
 		-var="key_name=$(KEY_NAME)" \
-		-var="airflow_ami=$(AIRFLOW_AMI)"
+		-var="airflow_ami=$(AIRFLOW_AMI)" \
+		-var="postgres_ami=$(POSTGRES_AMI)" \
+		-var="postgres_password=$(POSTGRES_PASSWORD)"
 
 apply:
 	terraform apply -auto-approve \
 		-var="vpc_id=$(VPC_ID)" \
+		-var="private_subnet_id=$(PRIVATE_SUBNET_ID)" \
 		-var="s3_bucket=$(S3_BUCKET)" \
-		-var="worker_ami=$(WORKER_AMI)" \
-		-var="worker_type=$(WORKER_TYPE)" \
 		-var="key_name=$(KEY_NAME)" \
-		-var="airflow_ami=$(AIRFLOW_AMI)"
+		-var="airflow_ami=$(AIRFLOW_AMI)" \
+		-var="postgres_ami=$(POSTGRES_AMI)" \
+		-var="postgres_password=$(POSTGRES_PASSWORD)"
 
 destroy:
 	terraform destroy -auto-approve \
 		-var="vpc_id=$(VPC_ID)" \
+		-var="private_subnet_id=$(PRIVATE_SUBNET_ID)" \
 		-var="s3_bucket=$(S3_BUCKET)" \
-		-var="worker_ami=$(WORKER_AMI)" \
-		-var="worker_type=$(WORKER_TYPE)" \
 		-var="key_name=$(KEY_NAME)" \
-		-var="airflow_ami=$(AIRFLOW_AMI)"
+		-var="airflow_ami=$(AIRFLOW_AMI)" \
+		-var="postgres_ami=$(POSTGRES_AMI)" \
+		-var="postgres_password=$(POSTGRES_PASSWORD)"

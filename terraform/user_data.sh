@@ -13,3 +13,6 @@ docker pull harsnyi/ds-fetch-image:0.0.1
 
 mkdir -p /data/scraper/output
 chown ubuntu:ubuntu /data/scraper/output
+
+
+#TODO :START USE ANSIBLE
