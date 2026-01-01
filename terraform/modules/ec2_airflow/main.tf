@@ -5,11 +5,10 @@ resource "aws_instance" "airflow" {
 
     vpc_security_group_ids = [var.sg_id]
 
-    # Placeholder: replace this later with Docker Compose
-    user_data = <<-EOF
-                #!/bin/bash
-                echo "Airflow placeholder VM" > /etc/motd
-                EOF
+    root_block_device {
+        volume_size = 30
+        volume_type = "gp3"
+    }
 
     tags = {
         Name = "airflow-master"

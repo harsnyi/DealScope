@@ -1,0 +1,98 @@
+- name: Ensure directories exist
+  file:
+    path: "/opt/airflow/{{ item }}"
+    state: directory
+    owner: ubuntu
+    group: ubuntu
+    mode: 0755
+  loop:
+    - dags
+    - scripts
+    - config
+    - logs
+    - plugins
+
+- name: Create .env file for Airflow
+  copy:
+    dest: /opt/airflow/.env
+    content: |
+      AIRFLOW_UID=50000
+      PYTHONPATH=/opt/airflow
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Copy Dockerfile
+  copy:
+    src: "{{ playbook_dir }}/../../airflow/Dockerfile"
+    dest: /opt/airflow/Dockerfile
+    owner: ubuntu
+    group: ubuntu
+    mode: 0644
+
+- name: Copy init script
+  copy:
+    src: "{{ playbook_dir }}/../../airflow/airflow-init.sh"
+    dest: /opt/airflow/scripts/airflow-init.sh
+    owner: ubuntu
+    group: ubuntu
+    mode: 0644
+
+- name: Copy docker-compose file
+  copy:
+    src: "{{ playbook_dir }}/../../airflow/docker-compose.yaml"
+    dest: /opt/airflow/docker-compose.yaml
+    owner: ubuntu
+    group: ubuntu
+    mode: 0644
+
+- name: Copy airflow.cfg
+  copy:
+    src: "{{ playbook_dir }}/../../airflow/config/airflow.cfg"
+    dest: /opt/airflow/config/airflow.cfg
+    owner: ubuntu
+    group: ubuntu
+    mode: 0644
+
+- name: Archive DAGs locally on controller
+  archive:
+    path: "{{ playbook_dir }}/../../airflow/dags"
+    dest: /tmp/airflow_dags.tar.gz
+    format: gz
+  delegate_to: localhost
+  run_once: true
+  become: false
+
+- name: Copy DAG archive to VM
+  copy:
+    src: /tmp/airflow_dags.tar.gz
+    dest: /tmp/airflow_dags.tar.gz
+
+- name: Extract DAGs on VM
+  unarchive:
+    src: /tmp/airflow_dags.tar.gz
+    dest: /opt/airflow/
+    remote_src: yes
+    owner: ubuntu
+    group: ubuntu
+
+- name: Remove DAG archive
+  file:
+    path: /tmp/airflow_dags.tar.gz
+    state: absent
+  
+- name: Clean Python cache files from DAGs
+  shell: |
+    find /opt/airflow/dags -type d -name "__pycache__" -exec rm -rf {} +
+    find /opt/airflow/dags -type f -name "*.pyc" -delete
+
+- name: Airflow init
+  command: docker compose run --rm airflow-init
+  args:
+    chdir: /opt/airflow
+
+- name: Start Airflow services
+  command: docker compose up -d airflow-apiserver airflow-scheduler airflow-worker airflow-triggerer airflow-dag-processor
+  args:
+    chdir: /opt/airflow
+

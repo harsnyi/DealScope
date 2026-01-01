@@ -3,12 +3,12 @@ all:
     postgres_group:
       hosts:
         postgres:
-          ansible_host: 13.60.209.111
+          ansible_host: 13.60.89.138
     airflow_group:
       hosts:
         airflow:
-          ansible_host: 13.50.252.160
+          ansible_host: 16.171.70.129
 
   vars:
     ansible_user: ubuntu
-    ansible_ssh_private_key_file: /home/zsolt-harsanyi/.ssh/airflow-key.pem
+    ansible_ssh_private_key_file: /Users/harsnyi/.ssh/airflow-key.pem
