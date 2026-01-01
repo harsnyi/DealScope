@@ -15,6 +15,13 @@
   args:
     creates: /usr/bin/docker
 
+- name: Install Docker Compose
+  apt:
+    name:
+      - docker-compose
+    state: present
+    update_cache: yes
+
 - name: Enable and start Docker
   systemd:
     name: docker

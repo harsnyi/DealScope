@@ -1,4 +1,4 @@
-FROM apache/airflow:3.0.6
+FROM apache/airflow:3.1.5
 
 USER root
 
@@ -8,7 +8,9 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 USER airflow
-RUN pip install --no-cache-dir "apache-airflow[postgres,apache.spark]" pyspark==4.0.0
-RUN pip install --no-cache-dir apache-airflow-providers-postgres minio psycopg2-binary
+
+RUN pip install --no-cache-dir \
+    apache-airflow-providers-postgres \
+    psycopg2-binary
 
 ENV PYTHONPATH="/opt/airflow/dags:/opt/airflow:${PYTHONPATH}"
