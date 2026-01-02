@@ -6,9 +6,6 @@ from datetime import date
 
 import requests
 from bs4 import BeautifulSoup
-from utils import setup_logger
-
-logger = setup_logger(__name__)
 
 class Scraper:
     def __init__(self, categories, max_retries=3, min_delay=1, max_delay=2):
@@ -45,14 +42,14 @@ class Scraper:
                 jitter = random.uniform(0, delay * 0.3)
                 sleep_time = delay + jitter
 
-                logger.warning(
-                    f"Attempt {attempt}/{self.max_retries} failed for {url[:15]}: {e}. "
-                    f"Retrying in {sleep_time:.2f}s..."
-                )
+                # logger.warning(
+                #     f"Attempt {attempt}/{self.max_retries} failed for {url[:15]}: {e}. "
+                #     f"Retrying in {sleep_time:.2f}s..."
+                # )
 
                 time.sleep(sleep_time)
 
-        logger.warning(f"Failed to fetch {url} after {self.max_retries} attempts.")
+        # logger.warning(f"Failed to fetch {url} after {self.max_retries} attempts.")
         return None
 
     def run(self):
@@ -62,7 +59,7 @@ class Scraper:
         self.summary["listings"] = {"failed_listing_pages": []}
 
         for category in self.categories:
-            logger.info(f"Scraping {category['name']} at {category['url']}...")
+            # logger.info(f"Scraping {category['name']} at {category['url']}...")
 
             category_name = category["name"]
 
@@ -92,18 +89,20 @@ class Scraper:
                                 )
                                 link_to_details = hidden_a["href"]
 
+                            tmp_base = "/tmp/output"
                             html = self.fetch_page(
                                 link_to_details,
                                 category=category["name"],
                                 save=True,
-                                output_path=f"output/{self.d}",
+                                output_path=f"{tmp_base}/{self.d}",
                             )
+                            
                             self.summary[category_name]["total"] += 1
 
                             if html:
                                 self.summary[category_name]["success"] += 1
                             else:
-                                logger.warning(f"Error while fetching page: {link_to_details[:15]}")
+                                # logger.warning(f"Error while fetching page: {link_to_details[:15]}")
                                 self.summary[category_name]["failed"] += 1
                                 self.summary[category_name]["failed_urls"].append(
                                     link_to_details
@@ -112,9 +111,10 @@ class Scraper:
                             delay = random.uniform(self.min_delay, self.max_delay)
                             time.sleep(delay)
                         else:
-                            logger.warning("Error while finding the href inside the div.")
+                            pass
+                            # logger.warning("Error while finding the href inside the div.")
                 else:
-                    logger.warning(f"Error while fetching the category page with {url[:15]}.")
+                    # logger.warning(f"Error while fetching the category page with {url[:15]}.")
                     self.summary["listings"]["failed_listing_pages"].append(url)
 
                 delay = random.uniform(self.min_delay, self.max_delay)

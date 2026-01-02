@@ -33,7 +33,10 @@ apply:
 		-var="s3_bucket=$(S3_BUCKET)" \
 		-var="key_name=$(KEY_NAME)" \
 		-var="airflow_ami=$(AIRFLOW_AMI)" \
-		-var="postgres_ami=$(POSTGRES_AMI)"
+		-var="postgres_ami=$(POSTGRES_AMI)" ; \
+	terraform output -json > terraform-outputs.json ; \
+	../scripts/generate_artifacts.sh
+
 
 destroy:
 	terraform destroy -auto-approve \

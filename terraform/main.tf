@@ -29,3 +29,8 @@ module "postgres_ec2" {
     subnet_id         = var.private_subnet_id
     sg_id             = module.postgres_sg.sg_id
 }
+
+module "scraper_lambda" {
+    source           = "./modules/lambda_scraper"
+    docker_image_uri = "597302606158.dkr.ecr.eu-north-1.amazonaws.com/deal_scope/default:latest"
+}
