@@ -10,7 +10,7 @@ module "airflow_sg" {
 module "airflow_ec2" {
     source        = "./modules/ec2_airflow"
     ami           = var.airflow_ami
-    instance_type = "t3.medium"
+    instance_type = "t3.large"
     key_name      = var.key_name
     sg_id         = module.airflow_sg.sg_id
 }
@@ -28,4 +28,9 @@ module "postgres_ec2" {
     key_name          = var.key_name
     subnet_id         = var.private_subnet_id
     sg_id             = module.postgres_sg.sg_id
+}
+
+module "scraper_lambda" {
+    source           = "./modules/lambda_scraper"
+    docker_image_uri = "597302606158.dkr.ecr.eu-north-1.amazonaws.com/deal_scope/default:latest"
 }

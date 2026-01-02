@@ -1,0 +1,1 @@
+POSTGRES_HOST={{ postgres_private_ip }}

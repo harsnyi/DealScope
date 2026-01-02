@@ -3,7 +3,6 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-
 .DS_Store
 
 # C extensions
@@ -105,3 +104,5 @@ terraform.rc
 .terraform.lock.hcl
 
 .env
+
+airflow/.env_prod

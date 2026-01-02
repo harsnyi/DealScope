@@ -1,14 +1,10 @@
-FROM python:3.12.4-slim
+FROM public.ecr.aws/lambda/python:3.12
 
-WORKDIR /app
+WORKDIR /var/task
 
-COPY config/requirements.txt ./requirements.txt
-COPY config/category_config.yaml ./config.yaml
+COPY lambda_handler.py scraper.py config/ ./
+
+COPY config/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
-
-# Optional but recommended
-ENV PYTHONUNBUFFERED=1
-
-ENTRYPOINT ["python3", "main.py"]
+CMD ["lambda_handler.lambda_handler"]
