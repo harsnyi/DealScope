@@ -3,11 +3,11 @@ all:
     postgres_group:
       hosts:
         postgres:
-          ansible_host: 13.60.89.138
+          ansible_host: 51.20.115.13
     airflow_group:
       hosts:
         airflow:
-          ansible_host: 16.171.70.129
+          ansible_host: 51.20.193.18
 
   vars:
     ansible_user: ubuntu

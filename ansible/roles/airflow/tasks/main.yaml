@@ -2,8 +2,8 @@
   file:
     path: "/opt/airflow/{{ item }}"
     state: directory
-    owner: ubuntu
-    group: ubuntu
+    owner: "50000"
+    group: "0"
     mode: 0755
   loop:
     - dags
@@ -87,12 +87,12 @@
     find /opt/airflow/dags -type f -name "*.pyc" -delete
 
 - name: Airflow init
-  command: docker compose run --rm airflow-init
+  command: docker compose up airflow-init
   args:
     chdir: /opt/airflow
 
 - name: Start Airflow services
-  command: docker compose up -d airflow-apiserver airflow-scheduler airflow-worker airflow-triggerer airflow-dag-processor
+  command: docker compose up -d
   args:
     chdir: /opt/airflow
 

@@ -10,7 +10,7 @@ module "airflow_sg" {
 module "airflow_ec2" {
     source        = "./modules/ec2_airflow"
     ami           = var.airflow_ami
-    instance_type = "t3.medium"
+    instance_type = "t3.large"
     key_name      = var.key_name
     sg_id         = module.airflow_sg.sg_id
 }
