@@ -3,6 +3,7 @@ from airflow.sdk import Param
 from airflow import DAG
 from airflow.providers.amazon.aws.operators.lambda_function import LambdaInvokeFunctionOperator
 from datetime import datetime
+from airflow.providers.amazon.aws.sensors.s3 import S3KeySensor
 
 default_args = {
     "owner": "airflow",
@@ -22,9 +23,10 @@ with DAG(
     },
 ) as dag:
 
-    scrape_task = LambdaInvokeFunctionOperator(
+    invoke_scraper = LambdaInvokeFunctionOperator(
         task_id="invoke_scraper_lambda",
         function_name="scraper-lambda",
+        invocation_type="Event",
         payload=json.dumps({
             "bucket": "{{ params.bucket }}",
             "prefix": "{{ params.prefix }}",
@@ -33,3 +35,15 @@ with DAG(
         log_type="Tail",
         aws_conn_id="aws_default",
     )
+
+    wait_for_raw_data = S3KeySensor(
+        task_id="wait_for_scraped_html",
+        bucket_name="deal-scope-data",
+        bucket_key="raw_html/{{ ds }}/*",
+        wildcard_match=True,
+        poke_interval=30,
+        timeout=3600,
+    )
+    
+    invoke_scraper >> wait_for_raw_data
+

@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup
 
 class Scraper:
     def __init__(self, categories, max_retries=3, min_delay=1, max_delay=2):
-        self.d = date.today().strftime("%Y_%m_%d")
+        self.d = date.today().strftime("%Y-%m-%d")
         self.categories = categories
         self.max_retries = max_retries
         self.min_delay = min_delay

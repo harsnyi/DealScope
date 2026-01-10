@@ -1,0 +1,27 @@
+{
+  "airflow_instance_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "i-009cf2f40827e9bc0"
+  },
+  "airflow_public_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "51.20.51.115"
+  },
+  "postgres_instance_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "i-0a56c1e0ee54be6e9"
+  },
+  "postgres_private_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "172.31.18.122"
+  },
+  "postgres_public_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "13.53.216.119"
+  }
+}
