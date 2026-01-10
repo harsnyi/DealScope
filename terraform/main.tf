@@ -32,5 +32,5 @@ module "postgres_ec2" {
 
 module "scraper_lambda" {
     source           = "./modules/lambda_scraper"
-    docker_image_uri = "597302606158.dkr.ecr.eu-north-1.amazonaws.com/deal_scope/default:latest"
+    docker_image_uri = "597302606158.dkr.ecr.eu-north-1.amazonaws.com/deal_scope/default:0.0.2"
 }

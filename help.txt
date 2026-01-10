@@ -1,0 +1,15 @@
+login to ECR:
+
+aws ecr get-login-password --region eu-north-1 | docker login --username AWS --password-stdin 597302606158.dkr.ecr.eu-north-1.amazonaws.com
+
+Build example: 
+
+docker build -t deal_scope/default:0.0.2 -f config/Dockerfile .
+
+Tag example: 
+
+docker tag deal_scope/default:0.0.2 597302606158.dkr.ecr.eu-north-1.amazonaws.com/deal_scope/default:0.0.2
+
+Push example: 
+
+docker push 597302606158.dkr.ecr.eu-north-1.amazonaws.com/deal_scope/default:0.0.2

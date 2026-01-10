@@ -7,9 +7,9 @@ all:
     postgres_group:
       hosts:
         postgres:
-          ansible_host: 56.228.1.29
+          ansible_host: 13.53.216.119
 
     airflow_group:
       hosts:
         airflow:
-          ansible_host: 13.51.200.220
+          ansible_host: 51.20.51.115
